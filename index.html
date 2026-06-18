@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Piano Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-logo">🎹 Virtual Piano</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Loading studio...</div>
+</div>
+
+<!-- Particle Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Main App -->
+<div class="app-wrapper" id="app">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-logo">🎹 Virtual Piano Studio</div>
+    <div class="app-subtitle">Professional · Responsive · Web-Based</div>
+  </header>
+
+  <!-- Note Display -->
+  <div class="note-display">
+    <div class="note-label">Now Playing</div>
+    <div class="note-value" id="note-display">—</div>
+  </div>
+
+  <!-- Piano Glass Container -->
+  <div class="piano-glass">
+
+    <!-- Keyboard -->
+    <div class="piano-keyboard" id="piano-keyboard">
+      <!-- Keys injected by JS -->
+    </div>
+
+    <!-- Controls -->
+    <div class="control-panel">
+
+      <!-- Volume -->
+      <div class="control-group">
+        <div class="control-label">🔊 Volume</div>
+        <div class="control-row">
+          <input type="range" class="volume-slider" id="volume" min="0" max="100" value="80">
+          <span class="volume-val" id="vol-display">80</span>
+        </div>
+      </div>
+
+      <!-- Octave -->
+      <div class="control-group">
+        <div class="control-label">🎵 Octave</div>
+        <div class="control-row">
+          <button class="octave-btn" id="oct-down">−</button>
+          <span class="octave-val" id="oct-display">4</span>
+          <button class="octave-btn" id="oct-up">+</button>
+        </div>
+      </div>
+
+      <!-- Sustain -->
+      <div class="control-group">
+        <div class="control-label">🎼 Sustain</div>
+        <div class="control-row">
+          <button class="btn" id="sustain-btn">Sustain Off</button>
+        </div>
+      </div>
+
+      <!-- Labels -->
+      <div class="control-group">
+        <div class="control-label">🏷 Labels</div>
+        <div class="control-row">
+          <button class="btn active-btn" id="labels-btn">Labels On</button>
+        </div>
+      </div>
+
+      <!-- Record -->
+      <div class="control-group">
+        <div class="control-label">⏺ Recording</div>
+        <div class="control-row" style="gap:0.5rem; flex-wrap:wrap">
+          <button class="btn record-btn" id="record-btn">● Record</button>
+          <div class="rec-dot" id="rec-dot"></div>
+          <span class="rec-count" id="rec-count"></span>
+        </div>
+      </div>
+
+      <!-- Playback -->
+      <div class="control-group">
+        <div class="control-label">▶ Playback</div>
+        <div class="control-row" style="gap:0.5rem">
+          <button class="btn play-btn" id="play-btn">▶ Play</button>
+          <button class="btn" id="clear-btn">✕ Clear</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">Built with <span>HTML, CSS &amp; JavaScript</span> · Virtual Piano Studio © 2024</footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="./app.js"></script>
+</body>
+</html>
